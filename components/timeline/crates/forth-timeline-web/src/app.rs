@@ -36,6 +36,9 @@ const STRIP: Scale = Scale {
 /// Callouts start this far from the axis line, on either side.
 const BAND: f64 = 52.0;
 
+/// How far the axis runs on past the right edge of the last callout.
+const PAST: f64 = 32.0;
+
 /// The timeline.
 #[function_component]
 pub fn App() -> Html {
@@ -45,6 +48,8 @@ pub fn App() -> Html {
     let placed = place(&use_sizes(&list, &track), &scale);
     let axis = reach(&placed, Side::Above).max(reach(&placed, Side::Below)) + BAND;
     let height = 2.0 * axis + 16.0;
+    let end = placed.iter().map(|p| p.left + p.width).fold(0.0, f64::max) + PAST;
+    let width = scale.width().max(end + 48.0);
     let zoom = (room / height).clamp(0.9, 1.0);
     let first = list.iter().position(|e| e.demo.is_some());
     use_start_at(
@@ -56,8 +61,8 @@ pub fn App() -> Html {
     });
     html! {
         <div class="strip" ref={view.clone()} tabindex="0" onwheel={sideways(view)}>
-            <div class="track" ref={track} style={format!("width:{}px;height:{height}px;zoom:{zoom}", scale.width())}>
-                <Axis {scale} y={axis} />
+            <div class="track" ref={track} style={format!("width:{width}px;height:{height}px;zoom:{zoom}")}>
+                <Axis {scale} y={axis} {end} />
                 { for callouts }
             </div>
         </div>
