@@ -17,14 +17,12 @@ pub struct Props {
 #[function_component]
 pub fn Axis(props: &Props) -> Html {
     let Props { scale, y } = props;
-    let (left, right) = (scale.margin / 2.0, scale.x(f64::from(NOW) + 0.8));
+    let (left, right) = (scale.margin / 2.0, scale.x(f64::from(NOW) + 1.3));
     let ticks = (scale.first..=NOW).map(|year| tick(scale, year, *y));
-    let past = right + 24.0;
     html! {
         <>
             <div class="line" style={format!("left:{left}px;top:{y}px;width:{}px", right - left)} />
             { for ticks }
-            <div class="beyond" style={format!("left:{past}px;top:{}px", y - 13.0)}>{ "And now, mine" }</div>
         </>
     }
 }

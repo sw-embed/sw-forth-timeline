@@ -20,6 +20,7 @@ My Forths on the timeline, each with a live demo:
 - [Forth in SWTOS](https://swtos.softwarewrighter.com/forth/)
 - [reva-fork](https://softwarewrighter.github.io/reva-fork/)
 - [GA144 Studio](https://sw-embed.github.io/sw-ga144/)
+- [Forthlet](https://sw-vibe-coding.github.io/forthlet/)
 
 ## Layout
 
@@ -45,8 +46,8 @@ Add a line to `data/timeline.json`. Each event has these fields:
   `machines/cor24.webp`), `href`, `demo` (the label under the
   picture), and `tip` (what the picture says on hover).
 
-The `mine` events sit past 2026 on the axis, two years apart, so their
-callouts do not overlap. Their `when` gives the real date.
+The `mine` events sit at their real dates in 2026. Their callouts
+spread out evenly around those years, with leaders back to the axis.
 
 Pictures go in `pages/machines/` as WebP files, 640 pixels wide.
 

@@ -1,6 +1,6 @@
 //! Years across the strip.
 
-/// The last year the axis marks; past it are the owner's own projects.
+/// The last year the axis marks; the owner's own projects are in it.
 pub const NOW: i32 = 2026;
 
 /// From `first` to `last`, `per_year` pixels to a year, with `margin`

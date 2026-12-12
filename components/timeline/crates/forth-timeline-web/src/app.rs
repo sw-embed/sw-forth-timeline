@@ -28,7 +28,7 @@ const DATA: &str = include_str!("../../../../../data/timeline.json");
 /// margin is wide, so callouts that fan out left of 1954 stay on the page.
 const STRIP: Scale = Scale {
     first: 1954,
-    last: 2037,
+    last: 2028,
     per_year: 80.0,
     margin: 480.0,
 };
@@ -64,7 +64,7 @@ pub fn App() -> Html {
     }
 }
 
-/// The strip, 1954 to well past 2026 with eleven years to a view, from 1970 as it opens, and
+/// The strip, 1954 to 2026 and a little past, with eleven years to a view, from 1970 as it opens, and
 /// the height left for the strip below the header
 /// and above the footer: a laptop's when they cannot be read. A strip
 /// taller than that is drawn smaller to fit it.
